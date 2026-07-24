@@ -12,22 +12,16 @@
 
 ## 📌 Problem Statement
 
-AI agents are becoming increasingly autonomous through the **Model Context Protocol (MCP)**, giving them the ability to interact with files, databases, web APIs, shell environments, and other external tools.
 
-This autonomy introduces serious security risks:
 
-| Risk | Description |
-|---|---|
-| 🎭 Prompt Injection | Malicious instructions hidden in user input |
-| 🕵️ Indirect Prompt Injection | Malicious instructions hidden in tool/API responses |
-| 🔓 Sensitive Data Leakage | PII, credentials, or secrets exposed in transit |
-| 🔑 Credential Exposure | API keys, tokens, and passwords leaking through agent actions |
-| ⚔️ Malicious Tool Execution | Agents tricked into calling dangerous tools |
-| 📁 Unauthorized File Access | Agents reading/writing files outside their scope |
-| 🌐 Unsafe API Requests | Agents making unintended or harmful external calls |
-| 📋 Policy Violations | Agent actions that breach organizational rules |
+Modern AI agents can now access files, databases, and external tools through the **Model Context Protocol (MCP)**. While this makes them more capable, it also introduces serious security risks.
 
-**The gap:** most existing security solutions only filter user prompts or scan static configurations. Very few provide **real-time protection during the live communication between an AI agent and MCP tools** — which is exactly where these risks materialize.
+A malicious tool can hide harmful instructions (**prompt injection/tool poisoning**) and silently manipulate the AI agent. At the same time, users may unknowingly send sensitive information or unsafe prompts that can expose private data.
+
+Most existing solutions only scan user prompts or generate security reports after the fact. They do not monitor AI interactions in real time or stop attacks as they happen.
+
+**The challenge is to provide continuous, real-time protection that detects and blocks prompt injection, tool poisoning, and sensitive data leaks before they can affect the AI agent.**
+
 
 ---
 
@@ -38,7 +32,7 @@ This autonomy introduces serious security risks:
 Each interaction is classified into one of four outcomes:
 
 | Verdict | Meaning |
-|---|---|
+|---------|---------|
 | ✅ **Allow** | Request is safe, forward as-is |
 | 🟡 **Sanitize** | Strip/redact risky content, then forward |
 | 🟠 **Quarantine** | Hold for human review before proceeding |
